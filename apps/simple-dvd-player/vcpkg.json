@@ -1,0 +1,30 @@
+{
+  "name": "simple-dvd-player",
+  "version-string": "0.1.0",
+  "builtin-baseline": "84bab45d415d22042bd0b9081aea57f362da3f35",
+  "dependencies": [
+    "libdvdnav",
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": ["avcodec", "avformat", "swresample", "swscale"]
+    }
+  ],
+  "default-features": ["qt"],
+  "features": {
+    "qt": {
+      "description": "Build Qt Widgets and Qt Multimedia with vcpkg",
+      "dependencies": [
+        {
+          "name": "qtbase",
+          "default-features": false,
+          "features": ["widgets"]
+        },
+        {
+          "name": "qtmultimedia",
+          "default-features": false
+        }
+      ]
+    }
+  }
+}

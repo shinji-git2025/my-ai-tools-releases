@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.iso
+*.dvdproject
+runtime/
+tools/
+fonts/

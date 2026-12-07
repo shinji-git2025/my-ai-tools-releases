@@ -1,0 +1,116 @@
+--- a/src/dvdread/ifo_types.h
++++ b/src/dvdread/ifo_types.h
+@@ -132,29 +132,29 @@
+  * MultiChannel Extension
+  */
+ typedef struct {
+-  unsigned int zero1      : 7;
+-  unsigned int ach0_gme   : 1;
++  uint8_t zero1      : 7;
++  uint8_t ach0_gme   : 1;
+ 
+-  unsigned int zero2      : 7;
+-  unsigned int ach1_gme   : 1;
++  uint8_t zero2      : 7;
++  uint8_t ach1_gme   : 1;
+ 
+-  unsigned int zero3      : 4;
+-  unsigned int ach2_gv1e  : 1;
+-  unsigned int ach2_gv2e  : 1;
+-  unsigned int ach2_gm1e  : 1;
+-  unsigned int ach2_gm2e  : 1;
+-
+-  unsigned int zero4      : 4;
+-  unsigned int ach3_gv1e  : 1;
+-  unsigned int ach3_gv2e  : 1;
+-  unsigned int ach3_gmAe  : 1;
+-  unsigned int ach3_se2e  : 1;
+-
+-  unsigned int zero5      : 4;
+-  unsigned int ach4_gv1e  : 1;
+-  unsigned int ach4_gv2e  : 1;
+-  unsigned int ach4_gmBe  : 1;
+-  unsigned int ach4_seBe  : 1;
++  uint8_t zero3      : 4;
++  uint8_t ach2_gv1e  : 1;
++  uint8_t ach2_gv2e  : 1;
++  uint8_t ach2_gm1e  : 1;
++  uint8_t ach2_gm2e  : 1;
++
++  uint8_t zero4      : 4;
++  uint8_t ach3_gv1e  : 1;
++  uint8_t ach3_gv2e  : 1;
++  uint8_t ach3_gmAe  : 1;
++  uint8_t ach3_se2e  : 1;
++
++  uint8_t zero5      : 4;
++  uint8_t ach4_gv1e  : 1;
++  uint8_t ach4_gv2e  : 1;
++  uint8_t ach4_gmBe  : 1;
++  uint8_t ach4_seBe  : 1;
+   uint8_t zero6[19];
+ } ATTRIBUTE_PACKED multichannel_ext_t;
+ 
+@@ -207,16 +207,16 @@
+  * Cell Playback Information.
+  */
+ typedef struct {
+-  unsigned int block_mode       : 2;
+-  unsigned int block_type       : 2;
+-  unsigned int seamless_play    : 1;
+-  unsigned int interleaved      : 1;
+-  unsigned int stc_discontinuity: 1;
+-  unsigned int seamless_angle   : 1;
+-  unsigned int zero_1           : 1;
+-  unsigned int playback_mode    : 1;  /**< When set, enter StillMode after each VOBU */
+-  unsigned int restricted       : 1;  /**< ?? drop out of fastforward? */
+-  unsigned int cell_type        : 5;  /** for karaoke, reserved otherwise */
++  uint8_t block_mode       : 2;
++  uint8_t block_type       : 2;
++  uint8_t seamless_play    : 1;
++  uint8_t interleaved      : 1;
++  uint8_t stc_discontinuity: 1;
++  uint8_t seamless_angle   : 1;
++  uint8_t zero_1           : 1;
++  uint8_t playback_mode    : 1;  /**< When set, enter StillMode after each VOBU */
++  uint8_t restricted       : 1;  /**< ?? drop out of fastforward? */
++  uint8_t cell_type        : 5;  /** for karaoke, reserved otherwise */
+   uint8_t still_time;
+   uint8_t cell_cmd_nr;
+   dvd_time_t playback_time;
+@@ -312,9 +312,9 @@
+  */
+ typedef struct {
+   uint8_t  entry_id;
+-  unsigned int block_mode : 2;
+-  unsigned int block_type : 2;
+-  unsigned int zero_1   : 4;
++  uint8_t block_mode : 2;
++  uint8_t block_type : 2;
++  uint8_t zero_1   : 4;
+   uint16_t ptl_id_mask;
+   uint32_t pgc_start_byte;
+   pgc_t *pgc;
+@@ -440,14 +440,14 @@
+ } ATTRIBUTE_PACKED vmgi_mat_t;
+ 
+ typedef struct {
+-  unsigned int zero_1                    : 1;
+-  unsigned int multi_or_random_pgc_title : 1; /* 0: one sequential pgc title */
+-  unsigned int jlc_exists_in_cell_cmd    : 1;
+-  unsigned int jlc_exists_in_prepost_cmd : 1;
+-  unsigned int jlc_exists_in_button_cmd  : 1;
+-  unsigned int jlc_exists_in_tt_dom      : 1;
+-  unsigned int chapter_search_or_play    : 1; /* UOP 1 */
+-  unsigned int title_or_time_play        : 1; /* UOP 0 */
++  uint8_t zero_1                    : 1;
++  uint8_t multi_or_random_pgc_title : 1; /* 0: one sequential pgc title */
++  uint8_t jlc_exists_in_cell_cmd    : 1;
++  uint8_t jlc_exists_in_prepost_cmd : 1;
++  uint8_t jlc_exists_in_button_cmd  : 1;
++  uint8_t jlc_exists_in_tt_dom      : 1;
++  uint8_t chapter_search_or_play    : 1; /* UOP 1 */
++  uint8_t title_or_time_play        : 1; /* UOP 0 */
+ } ATTRIBUTE_PACKED playback_type_t;
+ 
+ /**

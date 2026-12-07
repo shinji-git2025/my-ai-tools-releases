@@ -1,0 +1,23 @@
+diff --git a/src/dvd_input.c b/src/dvd_input.c
+--- a/src/dvd_input.c
++++ b/src/dvd_input.c
+@@ -329,4 +329,14 @@
+ int dvdinput_setup(void *priv, dvd_logger_cb *logcb)
+ {
++#ifdef SIMPLE_DVD_PLAIN_ONLY
++  (void)priv;
++  (void)logcb;
++  dvdinput_open = file_open;
++  dvdinput_close = file_close;
++  dvdinput_seek = file_seek;
++  dvdinput_title = file_title;
++  dvdinput_read = file_read;
++  return 0;
++#else
+   void *dvdcss_library = NULL;
+ 
+@@ -420,3 +430,4 @@
+     return 0;
+   }
++#endif
+ }
